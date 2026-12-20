@@ -46,3 +46,15 @@ LEFT JOIN operational.inventory_batches ib
 GROUP BY p.product_id, p.product_name
 HAVING COALESCE(SUM(ib.quantity_remaining), 0) <= 10
 ORDER BY total_stock ASC;
+
+
+-- =====================================================
+-- QUERY 4: SALES SUMMARY
+-- Purpose: Calculate total sales, revenue and average sale value
+-- =====================================================
+
+SELECT
+    COUNT(*) AS total_sales,
+    SUM(total_amount) AS total_revenue,
+    ROUND(AVG(total_amount), 2) AS average_sale_amount
+FROM operational.sales;

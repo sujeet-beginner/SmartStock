@@ -58,3 +58,19 @@ SELECT
     SUM(total_amount) AS total_revenue,
     ROUND(AVG(total_amount), 2) AS average_sale_amount
 FROM operational.sales;
+
+
+-- =====================================================
+-- QUERY 5: PRODUCT-WISE SALES REPORT
+-- Purpose: Calculate quantity sold and revenue per product
+-- =====================================================
+
+SELECT
+    p.product_name,
+    SUM(si.quantity) AS total_quantity_sold,
+    SUM(si.quantity * si.unit_price) AS total_revenue
+FROM operational.sale_items si
+INNER JOIN operational.products p
+    ON si.product_id = p.product_id
+GROUP BY p.product_id, p.product_name
+ORDER BY total_revenue DESC;

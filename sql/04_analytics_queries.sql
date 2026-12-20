@@ -15,3 +15,18 @@ INNER JOIN operational.products p
 WHERE ib.quantity_remaining > 0
     AND ib.expiry_date BETWEEN CURRENT_DATE AND CURRENT_DATE + 7
 ORDER BY ib.expiry_date;
+
+
+-- =====================================================
+-- QUERY 2: CURRENT STOCK REPORT
+-- Purpose: Display total available stock for every product
+-- =====================================================
+
+SELECT
+    p.product_name,
+    COALESCE(SUM(ib.quantity_remaining), 0) AS total_stock
+FROM operational.products p
+LEFT JOIN operational.inventory_batches ib
+    ON p.product_id = ib.product_id
+GROUP BY p.product_id, p.product_name
+ORDER BY p.product_name;

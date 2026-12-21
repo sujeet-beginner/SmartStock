@@ -99,6 +99,21 @@ INNER JOIN operational.purchase_items pi
     ON pu.purchase_id = pi.purchase_id
 GROUP BY s.supplier_id, s.supplier_name
 ORDER BY total_purchase_amount DESC;
+
+
+-- =====================================================
+-- QUERY 8: BEST-SELLING PRODUCTS REPORT
+-- Purpose: Identify products with the highest sales quantity
+-- =====================================================
+
+SELECT
+    p.product_name,
+    SUM(si.quantity) AS total_quantity_sold
+FROM operational.sale_items si
+INNER JOIN operational.products p
+    ON si.product_id = p.product_id
+GROUP BY p.product_id, p.product_name
+ORDER BY total_quantity_sold DESC;
 INNER JOIN operational.purchase_items pi
     ON pu.purchase_id = pi.purchase_id
 GROUP BY pu.purchase_id, pu.purchase_date

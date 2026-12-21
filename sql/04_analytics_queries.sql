@@ -70,7 +70,19 @@ SELECT
     SUM(si.quantity) AS total_quantity_sold,
     SUM(si.quantity * si.unit_price) AS total_revenue
 FROM operational.sale_items si
-INNER JOIN operational.products p
-    ON si.product_id = p.product_id
-GROUP BY p.product_id, p.product_name
-ORDER BY total_revenue DESC;
+
+
+ -- =====================================================
+-- QUERY 6: PURCHASE SUMMARY REPORT
+-- Purpose: Calculate total purchase amount for each purchase
+-- =====================================================
+
+SELECT
+    pu.purchase_id,
+    pu.purchase_date,
+    SUM(pi.quantity * pi.unit_cost) AS purchase_amount
+FROM operational.purchases pu
+INNER JOIN operational.purchase_items pi
+    ON pu.purchase_id = pi.purchase_id
+GROUP BY pu.purchase_id, pu.purchase_date
+ORDER BY pu.purchase_date;

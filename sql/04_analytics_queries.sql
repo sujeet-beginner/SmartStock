@@ -82,6 +82,23 @@ SELECT
     pu.purchase_date,
     SUM(pi.quantity * pi.unit_cost) AS purchase_amount
 FROM operational.purchases pu
+
+
+    -- =====================================================
+-- QUERY 7: SUPPLIER-WISE PURCHASE REPORT
+-- Purpose: Calculate total purchase amount for each supplier
+-- =====================================================
+
+SELECT
+    s.supplier_name,
+    SUM(pi.quantity * pi.unit_cost) AS total_purchase_amount
+FROM operational.suppliers s
+INNER JOIN operational.purchases pu
+    ON s.supplier_id = pu.supplier_id
+INNER JOIN operational.purchase_items pi
+    ON pu.purchase_id = pi.purchase_id
+GROUP BY s.supplier_id, s.supplier_name
+ORDER BY total_purchase_amount DESC;
 INNER JOIN operational.purchase_items pi
     ON pu.purchase_id = pi.purchase_id
 GROUP BY pu.purchase_id, pu.purchase_date

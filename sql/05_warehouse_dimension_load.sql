@@ -59,5 +59,29 @@ INNER JOIN operational.categories AS c
 
 
 -- =====================================================
+-- SmartStock Project
+-- Warehouse Supplier Dimension Loading
+-- Purpose: Load supplier information into dim_supplier
+-- =====================================================
+
+INSERT INTO warehouse.dim_supplier (
+    supplier_id,
+    supplier_name,
+    contact_person,
+    city
+)
+SELECT
+    supplier_id,
+    supplier_name,
+    contact_person,
+    city
+FROM operational.suppliers;
+
+-- =====================================================
+-- End of Supplier Dimension Loading
+-- =====================================================
+
+
+-- =====================================================
 -- End of Warehouse Dimension Loading
 -- =====================================================

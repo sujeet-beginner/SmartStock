@@ -66,3 +66,56 @@ BEGIN
         CHECK (unit_cost > 0);
     END IF;
 END $$;
+
+
+
+-- ==========================================
+-- Inventory Batch Constraints
+-- ==========================================
+
+-- 5. Received quantity must be greater than zero.
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'inventory_batches_quantity_received_check'
+          AND conrelid = 'operational.inventory_batches'::regclass
+    ) THEN
+        ALTER TABLE operational.inventory_batches
+        ADD CONSTRAINT inventory_batches_quantity_received_check
+        CHECK (quantity_received > 0);
+    END IF;
+END $$;
+
+
+-- 6. Remaining quantity cannot be negative.
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'inventory_batches_quantity_remaining_check'
+          AND conrelid = 'operational.inventory_batches'::regclass
+    ) THEN
+        ALTER TABLE operational.inventory_batches
+        ADD CONSTRAINT inventory_batches_quantity_remaining_check
+        CHECK (quantity_remaining >= 0);
+    END IF;
+END $$;
+
+
+-- 7. Remaining quantity cannot exceed received quantity.
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'inventory_batches_remaining_not_exceed_received'
+          AND conrelid = 'operational.inventory_batches'::regclass
+    ) THEN
+        ALTER TABLE operational.inventory_batches
+        ADD CONSTRAINT inventory_batches_remaining_not_exceed_received
+        CHECK (quantity_remaining <= quantity_received);
+    END IF;
+END $$;

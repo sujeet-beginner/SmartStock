@@ -137,4 +137,72 @@ SmartStock/
     ├── 07_warehouse_fact_purchases_load.sql
     ├── 08_warehouse_fact_inventory_snapshot_load.sql
     ├── 09_data_quality_validation.sql
-    ├── 10
+    ├── 10_operational_data_constraints.sql
+    ├── 11_end_to_end_etl_workflow.sql
+    ├── 12_automated_etl_pipeline.sql
+    ├── 13_advanced_analytics_reports.sql
+    ├── 14_warehouse_reconciliation_and_etl_fixes.sql
+    └── 15_end_to_end_etl_testing.sql
+```
+
+## Setup and Execution
+
+### Prerequisites
+
+- PostgreSQL
+- pgAdmin 4
+- Git (optional, for cloning the repository)
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/sujeet-beginner/SmartStock.git
+```
+
+2. Open pgAdmin and create a database named:
+
+```text
+smartstock_db
+```
+
+3. Connect to the database.
+
+4. Execute the SQL scripts in the appropriate order, beginning with the operational, staging and warehouse table creation scripts.
+
+5. Follow the ETL and data-loading scripts to populate the database.
+
+**Important:** Some scripts document execution history and contain data-changing statements that are not safe to rerun on an already populated database. Review their contents before execution.
+
+## Skills Demonstrated
+
+- Relational database design
+- PostgreSQL and advanced SQL
+- Joins, aggregations and subqueries
+- Database constraints and data validation
+- ETL pipeline development
+- PL/pgSQL stored procedures
+- Star schema and dimensional modelling
+- Fact and dimension table loading
+- Data reconciliation
+- Business analytics and reporting
+- Git and GitHub
+
+## Future Enhancements
+
+- Python-based ETL automation.
+- Pandas-based data cleaning and transformation.
+- Power BI dashboards.
+- Interactive inventory monitoring.
+- Automated expiry alerts.
+
+## Author
+
+**SmartStock – PostgreSQL Data Warehousing Project**
+
+GitHub: [sujeet-beginner](https://github.com/sujeet-beginner)
+
+---
+
+*This project was developed as a practical learning project to demonstrate database management, data warehousing, ETL processing and SQL analytics skills.*
